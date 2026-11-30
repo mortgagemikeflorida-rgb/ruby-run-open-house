@@ -1,18 +1,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-  /* Ink & bronze palette */
-  --ink: #1a1815;
-  --ink-deep: #100f0d;
-  --ink-soft: #2a2621;
-  --bronze: #a67c52;
-  --bronze-light: #c9a878;
-  --bronze-dim: #8a6640;
+  /* Evergreen, cranberry, and gold */
+  --ink: #12261c;
+  --ink-deep: #0c1c15;
+  --ink-soft: #1c3428;
+  --bronze: #9a3f48;
+  --bronze-light: #d4b483;
+  --bronze-dim: #7a3038;
   --ivory: #f7f4ee;
-  --stone: #efe9df;
-  --white: #ffffff;
-  --text-ink: #211e1a;
-  --text-muted: #6b6258;
+  --stone: #efe6d8;
+  --white: #fffdf8;
+  --text-ink: #1c241f;
+  --text-muted: #5e675f;
 
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 
@@ -38,7 +38,11 @@ body {
   margin: 0;
   font-family: var(--font-body);
   color: var(--text-ink);
-  background: var(--ivory);
+  background-color: var(--ivory);
+  background-image:
+    radial-gradient(ellipse at 0% 0%, rgba(18, 38, 28, 0.05), transparent 46%),
+    radial-gradient(ellipse at 100% 12%, rgba(154, 63, 72, 0.05), transparent 34%),
+    repeating-linear-gradient(0deg, rgba(18, 38, 28, 0.015) 0 1px, transparent 1px 7px);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -145,12 +149,12 @@ p {
 }
 
 .btn--bronze {
-  background: linear-gradient(135deg, var(--bronze-light), var(--bronze-dim));
-  color: var(--ink-deep);
+  background: linear-gradient(135deg, #b5525c, var(--bronze-dim));
+  color: var(--ivory);
 }
 
 .btn--bronze:hover {
-  box-shadow: 0 8px 20px rgba(166, 124, 82, 0.35);
+  box-shadow: 0 8px 22px rgba(154, 63, 72, 0.32);
 }
 
 .btn--outline-ivory {

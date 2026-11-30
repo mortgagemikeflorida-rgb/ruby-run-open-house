@@ -4,7 +4,8 @@ const { property, openHouse, photos, host } = site;
 ---
 
 <section class="hero-bar">
-  <div class="hero" style={`background-image: linear-gradient(180deg, rgba(16,15,13,0.15) 0%, rgba(16,15,13,0.75) 100%), url(${photos.hero})`}>
+  <div class="hero" style={`background-image: linear-gradient(180deg, rgba(12,28,21,0.18) 0%, rgba(12,28,21,0.78) 100%), url(${photos.hero})`}>
+    <div class="hero-lights" aria-hidden="true"></div>
     <div class="hero-content">
       <div class="oh-badge">
         <span class="oh-badge__dot"></span>
@@ -14,9 +15,10 @@ const { property, openHouse, photos, host } = site;
       </div>
 
       <p class="hero-location">{property.neighborhood} &middot; {property.cityStateZip}</p>
-      <h1 class="hero-address">{property.address}</h1>
+      <h1 class="hero-headline">Home for the holidays starts here.</h1>
+      <p class="hero-support">Tour the home, enjoy a festive open house, and get your homebuying questions answered while you're here.</p>
+      <p class="hero-address">{property.address}</p>
       <p class="hero-price">{property.price}</p>
-      <p class="hero-invite">You're invited. Eat, tour, repeat.</p>
 
       <div class="hero-stats">
         <span>{property.beds} beds</span>
@@ -42,12 +44,25 @@ const { property, openHouse, photos, host } = site;
   .hero {
     max-width: var(--max-width);
     margin: 0 auto;
-    height: clamp(560px, 88vh, 900px);
+    min-height: clamp(620px, 90vh, 920px);
     background-size: cover;
     background-position: center 30%;
     display: flex;
     align-items: flex-end;
     position: relative;
+  }
+
+  .hero-lights {
+    position: absolute;
+    top: 14px;
+    left: 4%;
+    right: 4%;
+    height: 22px;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 8px 8px, #f6e7c1 0 2.5px, #d4b483 3px, transparent 4px) 0 0 / 56px 22px,
+      linear-gradient(var(--bronze-light), var(--bronze-light)) left 9px / 100% 1px no-repeat;
+    opacity: 0.7;
   }
 
   .hero-content {
@@ -60,13 +75,15 @@ const { property, openHouse, photos, host } = site;
   .oh-badge {
     display: inline-flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 0.6rem;
-    background: rgba(26, 24, 21, 0.55);
-    border: 1px solid var(--bronze);
+    background: rgba(12, 28, 21, 0.55);
+    border: 1px solid var(--bronze-light);
     backdrop-filter: blur(6px);
     padding: 0.5rem 1rem;
     border-radius: 999px;
     margin-bottom: 1.25rem;
+    max-width: 100%;
   }
 
   .oh-badge__dot {
@@ -112,26 +129,32 @@ const { property, openHouse, photos, host } = site;
     font-weight: 500;
   }
 
+  .hero-headline {
+    max-width: 14ch;
+    font-size: clamp(2.4rem, 6vw, 4.4rem);
+    color: var(--ivory);
+    margin: 0 0 0.85rem;
+  }
+
+  .hero-support {
+    max-width: 42ch;
+    margin: 0 0 1.35rem;
+    color: rgba(247, 244, 238, 0.88);
+    font-size: 1.05rem;
+  }
+
   .hero-address {
-    font-size: clamp(1.9rem, 5.5vw, 3.25rem);
-    white-space: nowrap;
-    margin-bottom: 0.5rem;
+    font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+    font-weight: 700;
+    color: var(--ivory);
+    margin: 0 0 0.2rem;
   }
 
   .hero-price {
-    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-size: clamp(1.45rem, 3vw, 2rem);
     font-weight: 700;
     color: var(--bronze-light);
-    margin: 0.25rem 0 0.35rem;
-  }
-
-  .hero-invite {
-    margin: 0 0 0.85rem;
-    font-size: 1.05rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--ivory);
+    margin: 0 0 0.65rem;
   }
 
   .hero-stats {
@@ -153,14 +176,14 @@ const { property, openHouse, photos, host } = site;
   }
 
   @media (max-width: 480px) {
+    .hero-headline {
+      font-size: 2.15rem;
+    }
     .hero-address {
-      font-size: 1.65rem;
+      font-size: 1.2rem;
     }
-    .oh-badge__host {
-      display: none;
-    }
-    .oh-badge__divider {
-      display: none;
+    .hero-ctas .btn {
+      width: 100%;
     }
   }
 </style>

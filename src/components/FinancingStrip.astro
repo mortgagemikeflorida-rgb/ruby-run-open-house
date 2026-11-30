@@ -6,95 +6,122 @@ const { loanOfficer } = site;
 <section class="financing">
   <div class="financing__inner">
     <img src={loanOfficer.headshot} alt={loanOfficer.name} class="financing__photo" />
-    <div class="financing__text">
-      <p class="financing__tagline">Straightforward financing. Real numbers. No pressure.</p>
-      <p class="financing__name">{loanOfficer.nickname} ({loanOfficer.name}) &middot; {loanOfficer.company}</p>
-      <p class="financing__nmls">NMLS #{loanOfficer.nmls} &middot; Company NMLS #{loanOfficer.companyNmls}</p>
+    <div class="financing__copy">
+      <h2>Questions about financing? Let’s run the numbers.</h2>
+      <p class="financing__body">
+        Mortgage Mike will be available during the open house to provide personalized payment estimates, review potential cash-to-close requirements, and explain the financing options available for this home.
+      </p>
+      <p class="financing__name">{loanOfficer.nickname} | {loanOfficer.name}</p>
+      <p class="financing__company">{loanOfficer.company}</p>
+      <p class="financing__nmls">NMLS #{loanOfficer.nmls} | Company NMLS #{loanOfficer.companyNmls}</p>
     </div>
-    <div class="financing__logo-badge">
-      <img src={loanOfficer.logo} alt={loanOfficer.company} />
-    </div>
-    <div class="financing__ctas">
-      <a href={loanOfficer.preApprovalLink} class="btn btn--outline-ivory">Get pre-approved</a>
-      <a href={`tel:${loanOfficer.phone.replace(/[^\d+]/g, "")}`} class="btn btn--outline-ivory">Call Mortgage Mike</a>
+    <div class="financing__aside">
+      <div class="financing__logo-badge">
+        <img src={loanOfficer.logo} alt={loanOfficer.company} />
+      </div>
+      <div class="financing__ctas">
+        <a href={loanOfficer.preApprovalLink} class="btn btn--bronze">Explore your financing options</a>
+        <a href={`tel:${loanOfficer.phone.replace(/[^\d+]/g, "")}`} class="btn btn--outline-ivory">Call or text Mortgage Mike</a>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
   .financing {
-    background: linear-gradient(180deg, var(--ink-deep) 0%, var(--ink) 100%);
-    padding: clamp(2.5rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 3rem);
+    background:
+      radial-gradient(ellipse at 100% 0%, rgba(212, 180, 131, 0.12), transparent 42%),
+      linear-gradient(180deg, var(--ink-deep) 0%, var(--ink) 100%);
+    padding: clamp(3rem, 6vw, 4.5rem) clamp(1.25rem, 4vw, 3rem);
   }
 
   .financing__inner {
     max-width: 1100px;
     margin: 0 auto;
-    display: flex;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
     align-items: center;
-    gap: 1.5rem;
-    flex-wrap: wrap;
+    gap: 2rem;
   }
 
   .financing__photo {
-    width: 90px;
-    height: 90px;
+    width: 104px;
+    height: 104px;
     border-radius: 50%;
     object-fit: cover;
     border: 3px solid transparent;
     background: linear-gradient(var(--ink), var(--ink)) padding-box,
-                linear-gradient(135deg, var(--bronze-light), rgba(247,244,238,0.5)) border-box;
+                linear-gradient(135deg, var(--bronze-light), rgba(247,244,238,0.55)) border-box;
     box-shadow: var(--shadow-soft);
   }
 
-  .financing__text {
-    flex: 1;
-    min-width: 220px;
+  .financing h2 {
+    max-width: 15em;
+    color: var(--ivory);
+    margin-bottom: 0.85rem;
   }
 
-  .financing__tagline {
-    color: var(--ivory);
-    font-weight: 700;
-    font-size: 1.15rem;
-    margin: 0 0 0.3rem;
+  .financing__body {
+    color: rgba(247, 244, 238, 0.82);
+    max-width: 58ch;
+    margin: 0 0 1.15rem;
   }
 
   .financing__name {
     color: var(--bronze-light);
-    font-size: 0.9rem;
-    margin: 0 0 0.2rem;
+    font-weight: 700;
+    margin: 0;
   }
 
+  .financing__company,
   .financing__nmls {
-    color: rgba(247, 244, 238, 0.55);
-    font-size: 0.78rem;
-    margin: 0;
+    color: rgba(247, 244, 238, 0.7);
+    font-size: 0.9rem;
+    margin: 0.15rem 0 0;
+  }
+
+  .financing__aside {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    min-width: 240px;
   }
 
   .financing__logo-badge {
     background: var(--ivory);
     border-radius: var(--radius-sm);
-    padding: 0.5rem 1rem;
+    padding: 0.65rem 1rem;
   }
 
   .financing__logo-badge img {
     max-width: 160px;
+    margin: 0 auto;
   }
 
   .financing__ctas {
     display: flex;
-    gap: 0.75rem;
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 0.7rem;
   }
 
-  @media (max-width: 720px) {
+  .financing__ctas .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  @media (max-width: 860px) {
     .financing__inner {
-      flex-direction: column;
+      grid-template-columns: 1fr;
+      justify-items: center;
       text-align: center;
     }
-    .financing__ctas {
-      width: 100%;
-      justify-content: center;
+    .financing h2,
+    .financing__body {
+      max-width: 36rem;
+    }
+    .financing__aside {
+      width: min(100%, 360px);
     }
   }
 </style>
