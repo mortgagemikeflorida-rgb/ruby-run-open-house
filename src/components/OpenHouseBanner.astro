@@ -15,6 +15,7 @@ const { openHouse } = site;
     <div class="oh-card__details">
       <p class="oh-card__eyebrow">Holiday open house &middot; {openHouse.shortLabel}</p>
       <p class="oh-card__time">{openHouse.startTime} &ndash; {openHouse.endTime}</p>
+      <p class="oh-card__onsite">Fidelity National Title of Florida will be on site.</p>
     </div>
 
     <a href="#lead-form" class="btn btn--bronze oh-card__cta">Reserve your spot</a>
@@ -86,7 +87,13 @@ const { openHouse } = site;
     font-size: 1.35rem;
     font-weight: 700;
     color: var(--ivory);
+    margin: 0 0 0.35rem;
+  }
+
+  .oh-card__onsite {
     margin: 0;
+    font-size: 0.85rem;
+    color: rgba(247, 244, 238, 0.72);
   }
 
   .oh-card__cta {

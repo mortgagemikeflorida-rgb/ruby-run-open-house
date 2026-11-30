@@ -7,8 +7,7 @@ const { loanOfficer } = site;
   <div class="financing__inner">
     <img src={loanOfficer.headshot} alt={loanOfficer.name} class="financing__photo" />
     <div class="financing__text">
-      <p class="financing__tagline">Lending and title on site. Real numbers. No pressure.</p>
-      <p class="financing__partners">Equity Smart Home Loans and Fidelity National Title of Florida will be here to walk through options. No commitment.</p>
+      <p class="financing__tagline">Straightforward financing. Real numbers. No pressure.</p>
       <p class="financing__name">{loanOfficer.nickname} ({loanOfficer.name}) &middot; {loanOfficer.company}</p>
       <p class="financing__nmls">NMLS #{loanOfficer.nmls} &middot; Company NMLS #{loanOfficer.companyNmls}</p>
     </div>
@@ -57,14 +56,7 @@ const { loanOfficer } = site;
     color: var(--ivory);
     font-weight: 700;
     font-size: 1.15rem;
-    margin: 0 0 0.35rem;
-  }
-
-  .financing__partners {
-    color: rgba(247, 244, 238, 0.72);
-    font-size: 0.9rem;
-    margin: 0 0 0.45rem;
-    max-width: 46ch;
+    margin: 0 0 0.3rem;
   }
 
   .financing__name {
