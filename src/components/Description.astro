@@ -1,0 +1,140 @@
+---
+import { site } from "../config/site";
+const { description, highlights, property } = site;
+---
+
+<section class="section section--cream">
+  <div class="section-inner">
+    <div class="section-rule reveal"></div>
+    <p class="description reveal">{description}</p>
+
+    <div class="details-grid">
+      <div class="highlights-block reveal">
+        <p class="block-label">The highlights</p>
+        <ul class="highlights">
+          {highlights.map((h, i) => (
+            <li>
+              <span class="highlights__index">{String(i + 1).padStart(2, "0")}</span>
+              <span>{h}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="details-block reveal">
+        <p class="block-label">At a glance</p>
+        <table class="details-table">
+          <tbody>
+            <tr><td>Price</td><td>{property.price}</td></tr>
+            <tr><td>Beds / Baths</td><td>{property.beds} / {property.baths}</td></tr>
+            <tr><td>Square feet</td><td>{property.sqft}</td></tr>
+            <tr><td>Year built</td><td>{property.yearBuilt}</td></tr>
+            <tr><td>Lot size</td><td>{property.lotSize}</td></tr>
+            <tr><td>Garage</td><td>{property.garage}</td></tr>
+            <tr><td>HOA</td><td>{property.hoa}</td></tr>
+            <tr><td>Financing accepted</td><td>{property.financingTerms}</td></tr>
+            <tr><td>Utilities</td><td>{property.utilities}</td></tr>
+            <tr><td>MLS #</td><td>{property.mlsNumber}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .description {
+    font-size: clamp(1.2rem, 2vw, 1.45rem);
+    font-weight: 500;
+    color: var(--text-ink);
+    max-width: 640px;
+    margin: 0 0 3.5rem;
+    letter-spacing: -0.005em;
+  }
+
+  .block-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bronze-dim);
+    margin: 0 0 1.25rem;
+  }
+
+  .details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3.5rem;
+  }
+
+  .highlights {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .highlights li {
+    display: flex;
+    align-items: baseline;
+    gap: 1.1rem;
+    font-weight: 600;
+    font-size: 1.02rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--stone);
+  }
+
+  .highlights li:first-child {
+    padding-top: 0;
+  }
+
+  .highlights li:last-child {
+    border-bottom: none;
+  }
+
+  .highlights__index {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--bronze);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+
+  .details-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .details-table td {
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--stone);
+    font-size: 0.95rem;
+  }
+
+  .details-table tr:first-child td {
+    padding-top: 0;
+  }
+
+  .details-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .details-table td:first-child {
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .details-table td:last-child {
+    text-align: right;
+    font-weight: 700;
+    color: var(--text-ink);
+  }
+
+  @media (max-width: 720px) {
+    .details-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+  }
+</style>

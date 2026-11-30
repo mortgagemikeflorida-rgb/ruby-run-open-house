@@ -1,0 +1,108 @@
+---
+import { site } from "../config/site";
+const { loanOfficer } = site;
+---
+
+<section class="financing">
+  <div class="financing__inner">
+    <img src={loanOfficer.headshot} alt={loanOfficer.name} class="financing__photo" />
+    <div class="financing__text">
+      <p class="financing__tagline">Lending and title on site. Real numbers. No pressure.</p>
+      <p class="financing__partners">Equity Smart Home Loans and Fidelity National Title of Florida will be here to walk through options. No commitment.</p>
+      <p class="financing__name">{loanOfficer.nickname} ({loanOfficer.name}) &middot; {loanOfficer.company}</p>
+      <p class="financing__nmls">NMLS #{loanOfficer.nmls} &middot; Company NMLS #{loanOfficer.companyNmls}</p>
+    </div>
+    <div class="financing__logo-badge">
+      <img src={loanOfficer.logo} alt={loanOfficer.company} />
+    </div>
+    <div class="financing__ctas">
+      <a href={loanOfficer.preApprovalLink} class="btn btn--outline-ivory">Get pre-approved</a>
+      <a href={`tel:${loanOfficer.phone.replace(/[^\d+]/g, "")}`} class="btn btn--outline-ivory">Call Mortgage Mike</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .financing {
+    background: linear-gradient(180deg, var(--ink-deep) 0%, var(--ink) 100%);
+    padding: clamp(2.5rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .financing__inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .financing__photo {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid transparent;
+    background: linear-gradient(var(--ink), var(--ink)) padding-box,
+                linear-gradient(135deg, var(--bronze-light), rgba(247,244,238,0.5)) border-box;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .financing__text {
+    flex: 1;
+    min-width: 220px;
+  }
+
+  .financing__tagline {
+    color: var(--ivory);
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin: 0 0 0.35rem;
+  }
+
+  .financing__partners {
+    color: rgba(247, 244, 238, 0.72);
+    font-size: 0.9rem;
+    margin: 0 0 0.45rem;
+    max-width: 46ch;
+  }
+
+  .financing__name {
+    color: var(--bronze-light);
+    font-size: 0.9rem;
+    margin: 0 0 0.2rem;
+  }
+
+  .financing__nmls {
+    color: rgba(247, 244, 238, 0.55);
+    font-size: 0.78rem;
+    margin: 0;
+  }
+
+  .financing__logo-badge {
+    background: var(--ivory);
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 1rem;
+  }
+
+  .financing__logo-badge img {
+    max-width: 160px;
+  }
+
+  .financing__ctas {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 720px) {
+    .financing__inner {
+      flex-direction: column;
+      text-align: center;
+    }
+    .financing__ctas {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>

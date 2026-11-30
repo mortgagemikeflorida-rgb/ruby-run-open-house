@@ -1,0 +1,113 @@
+---
+import { site } from "../config/site";
+const { openHouse } = site;
+---
+
+<section class="oh-banner-wrap">
+  <div class="oh-card">
+    <div class="oh-card__date">
+      <span class="oh-card__month">{openHouse.monthShort}</span>
+      <span class="oh-card__day">{openHouse.day}</span>
+    </div>
+
+    <div class="oh-card__divider"></div>
+
+    <div class="oh-card__details">
+      <p class="oh-card__eyebrow">Holiday open house &middot; {openHouse.shortLabel}</p>
+      <p class="oh-card__time">{openHouse.startTime} &ndash; {openHouse.endTime}</p>
+    </div>
+
+    <a href="#lead-form" class="btn btn--bronze oh-card__cta">Reserve your spot</a>
+  </div>
+</section>
+
+<style>
+  .oh-banner-wrap {
+    background: var(--ink-deep);
+    padding: 2.25rem clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .oh-card {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: var(--ink);
+    border: 1px solid var(--bronze-dim);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-deep);
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+  }
+
+  .oh-card__date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .oh-card__month {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bronze-light);
+    margin-bottom: 0.2rem;
+  }
+
+  .oh-card__day {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--ivory);
+  }
+
+  .oh-card__divider {
+    width: 1px;
+    align-self: stretch;
+    background: rgba(201, 168, 120, 0.3);
+  }
+
+  .oh-card__details {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .oh-card__eyebrow {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--bronze-light);
+    margin: 0 0 0.35rem;
+    letter-spacing: 0.02em;
+  }
+
+  .oh-card__time {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--ivory);
+    margin: 0;
+  }
+
+  .oh-card__cta {
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 640px) {
+    .oh-card {
+      flex-wrap: wrap;
+      padding: 1.35rem 1.5rem;
+      gap: 1.25rem;
+      border-radius: var(--radius-md);
+    }
+    .oh-card__day {
+      font-size: 2rem;
+    }
+    .oh-card__time {
+      font-size: 1.1rem;
+    }
+    .oh-card__cta {
+      width: 100%;
+    }
+  }
+</style>

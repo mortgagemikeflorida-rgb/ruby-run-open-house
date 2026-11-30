@@ -1,0 +1,107 @@
+---
+import { site } from "../config/site";
+const { photos } = site;
+---
+
+<section class="section section--stone" id="gallery">
+  <div class="section-inner">
+    <div class="section-rule reveal"></div>
+    <p class="eyebrow reveal">A closer look</p>
+    <h2 class="reveal">Every space, worth seeing twice</h2>
+    <p class="gallery-note reveal">Some interior photos are virtually staged.</p>
+
+    <div class="gallery-grid reveal">
+      {photos.gallery.map((photo, i) => (
+        <div class={`gallery-item gallery-item--${i}`}>
+          <img src={photo.src} alt={photo.alt} loading="lazy" />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  h2 {
+    margin-bottom: 0.75rem;
+  }
+
+  .gallery-note {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin: 0 0 2.5rem;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: 140px;
+    gap: 0.9rem;
+  }
+
+  .gallery-item {
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .gallery-item:hover img {
+    transform: scale(1.04);
+  }
+
+  .gallery-item--0 {
+    grid-column: span 4;
+    grid-row: span 3;
+  }
+
+  .gallery-item--1 {
+    grid-column: span 2;
+    grid-row: span 3;
+  }
+
+  .gallery-item--2 {
+    grid-column: span 3;
+    grid-row: span 2;
+  }
+
+  .gallery-item--3 {
+    grid-column: span 3;
+    grid-row: span 2;
+  }
+
+  .gallery-item--4 {
+    grid-column: span 3;
+    grid-row: span 2;
+  }
+
+  .gallery-item--5 {
+    grid-column: span 3;
+    grid-row: span 2;
+  }
+
+  @media (max-width: 900px) {
+    .gallery-grid {
+      grid-template-columns: repeat(2, 1fr);
+      grid-auto-rows: 180px;
+    }
+    .gallery-item--0,
+    .gallery-item--1,
+    .gallery-item--2,
+    .gallery-item--3,
+    .gallery-item--4,
+    .gallery-item--5 {
+      grid-column: span 1;
+      grid-row: span 1;
+    }
+    .gallery-item--0 {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+  }
+</style>

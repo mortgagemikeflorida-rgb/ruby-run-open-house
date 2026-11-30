@@ -1,0 +1,177 @@
+---
+import { site } from "../config/site";
+const { formspree, property, host, loanOfficer } = site;
+---
+
+<section class="section section--stone" id="lead-form">
+  <div class="section-inner form-wrap reveal">
+    <div class="section-rule"></div>
+    <p class="eyebrow">RSVP</p>
+    <h2>Register for the open house</h2>
+    <p class="form-sub">Saturday, December 5 &middot; 11:00 AM&ndash;1:00 PM. Eat, tour, repeat. Tell us a bit about you and {host.name.split(" ")[0]} will reach out personally.</p>
+
+    <form id="oh-lead-form" class="form-card">
+      <input type="hidden" name="_subject" value={`New open house lead — ${property.address}`} />
+      <input type="hidden" name="_cc" value={loanOfficer.email} />
+
+      <div class="form-row">
+        <label>
+          Full name
+          <input type="text" name="name" required />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" required />
+        </label>
+      </div>
+
+      <div class="form-row">
+        <label>
+          Phone
+          <input type="tel" name="phone" required />
+        </label>
+        <label>
+          Company <span class="optional">(optional)</span>
+          <input type="text" name="company" />
+        </label>
+      </div>
+
+      <div class="form-row">
+        <label>
+          Already working with a real estate agent?
+          <select name="has_agent" required>
+            <option value="">Select one</option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+          </select>
+        </label>
+        <label>
+          Pre-approved for a mortgage?
+          <select name="pre_approved" required>
+            <option value="">Select one</option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+            <option value="Not sure">Not sure</option>
+          </select>
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn--bronze form-submit">Save my spot</button>
+      <p id="form-status" class="form-status"></p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .form-wrap {
+    max-width: 640px;
+  }
+
+  h2 {
+    margin: 0.4rem 0 0.5rem;
+  }
+
+  .form-sub {
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+  }
+
+  .form-card {
+    background: var(--white);
+    border: 1px solid var(--stone);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-ink);
+  }
+
+  .optional {
+    font-weight: 400;
+    color: var(--text-muted);
+  }
+
+  input, select {
+    font-size: 16px;
+    padding: 0.75rem 0.9rem;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid #e4dccb;
+    background: var(--ivory);
+    font-family: var(--font-body);
+  }
+
+  input:focus, select:focus {
+    outline: 2px solid var(--bronze);
+    outline-offset: 1px;
+  }
+
+  .form-submit {
+    margin-top: 0.5rem;
+    width: 100%;
+  }
+
+  .form-status {
+    margin-top: 1rem;
+    font-weight: 600;
+    min-height: 1.2em;
+  }
+
+  .form-status.success {
+    color: #3d6b4f;
+  }
+
+  .form-status.error {
+    color: #a33d3d;
+  }
+
+  @media (max-width: 560px) {
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script define:vars={{ endpoint: formspree.endpoint, hostFirstName: host.name.split(" ")[0] }}>
+  const form = document.getElementById("oh-lead-form");
+  const status = document.getElementById("form-status");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    status.textContent = "Sending...";
+    status.className = "form-status";
+
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form),
+      });
+
+      if (res.ok) {
+        status.textContent = `Thanks — ${hostFirstName} will be in touch shortly.`;
+        status.className = "form-status success";
+        form.reset();
+      } else {
+        status.textContent = "Something went wrong. Please call or email directly.";
+        status.className = "form-status error";
+      }
+    } catch (err) {
+      status.textContent = "Something went wrong. Please call or email directly.";
+      status.className = "form-status error";
+    }
+  });
+</script>

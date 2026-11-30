@@ -1,0 +1,156 @@
+---
+import { site } from "../config/site";
+const { property, openHouse, photos, host } = site;
+---
+
+<section class="hero-bar">
+  <div class="hero" style={`background-image: linear-gradient(180deg, rgba(16,15,13,0.15) 0%, rgba(16,15,13,0.75) 100%), url(${photos.hero})`}>
+    <div class="hero-content">
+      <div class="oh-badge">
+        <span class="oh-badge__dot"></span>
+        <span class="oh-badge__text">Holiday Open House</span>
+        <span class="oh-badge__divider"></span>
+        <span class="oh-badge__host">Hosted by {host.name}</span>
+      </div>
+
+      <p class="hero-location">{property.neighborhood} &middot; {property.cityStateZip}</p>
+      <h1 class="hero-address">{property.address}</h1>
+      <p class="hero-price">{property.price}</p>
+
+      <div class="hero-stats">
+        <span>{property.beds} beds</span>
+        <span class="hero-stats__dot">&middot;</span>
+        <span>{property.baths} baths</span>
+        <span class="hero-stats__dot">&middot;</span>
+        <span>{property.sqft} sq ft</span>
+      </div>
+
+      <div class="hero-ctas">
+        <a href="#lead-form" class="btn btn--bronze">Register for the open house</a>
+        <a href="#gallery" class="btn btn--outline-ivory">View photos</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-bar {
+    background: var(--ink-deep);
+  }
+
+  .hero {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    height: clamp(560px, 88vh, 900px);
+    background-size: cover;
+    background-position: center 30%;
+    display: flex;
+    align-items: flex-end;
+    position: relative;
+  }
+
+  .hero-content {
+    width: 100%;
+    padding: clamp(1.5rem, 5vw, 4rem);
+    padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+    color: var(--ivory);
+  }
+
+  .oh-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(26, 24, 21, 0.55);
+    border: 1px solid var(--bronze);
+    backdrop-filter: blur(6px);
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    margin-bottom: 1.25rem;
+  }
+
+  .oh-badge__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--bronze-light);
+    box-shadow: 0 0 0 0 rgba(201, 168, 120, 0.7);
+    animation: bronze-pulse 2.2s infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes bronze-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(201, 168, 120, 0.55); }
+    70% { box-shadow: 0 0 0 8px rgba(201, 168, 120, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(201, 168, 120, 0); }
+  }
+
+  .oh-badge__text {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--bronze-light);
+  }
+
+  .oh-badge__divider {
+    width: 1px;
+    height: 12px;
+    background: rgba(201, 168, 120, 0.4);
+  }
+
+  .oh-badge__host {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--ivory);
+    opacity: 0.9;
+  }
+
+  .hero-location {
+    font-size: 0.95rem;
+    color: var(--bronze-light);
+    margin: 0 0 0.35rem;
+    font-weight: 500;
+  }
+
+  .hero-address {
+    font-size: clamp(1.9rem, 5.5vw, 3.25rem);
+    white-space: nowrap;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-price {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 700;
+    color: var(--bronze-light);
+    margin: 0.25rem 0 0.75rem;
+  }
+
+  .hero-stats {
+    font-size: 1.05rem;
+    color: var(--ivory);
+    opacity: 0.92;
+    margin-bottom: 1.75rem;
+  }
+
+  .hero-stats__dot {
+    margin: 0 0.5rem;
+    color: var(--bronze-light);
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 480px) {
+    .hero-address {
+      font-size: 1.65rem;
+    }
+    .oh-badge__host {
+      display: none;
+    }
+    .oh-badge__divider {
+      display: none;
+    }
+  }
+</style>

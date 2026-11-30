@@ -1,0 +1,66 @@
+---
+import { site } from "../config/site";
+const { host, loanOfficer, property } = site;
+---
+
+<footer class="footer">
+  <div class="footer__inner">
+    <p class="footer__address">{property.address}, {property.cityStateZip}</p>
+    <p class="footer__meta">
+      Listed and hosted by {host.name}, {host.title} &middot; {host.brokerage} &middot; Lic. {host.license}
+    </p>
+    <p class="footer__meta">
+      Financing by {loanOfficer.nickname} ({loanOfficer.name}) &middot; NMLS #{loanOfficer.nmls} &middot;
+      {loanOfficer.company} NMLS #{loanOfficer.companyNmls}
+    </p>
+    <p class="footer__disclaimer">
+      Information deemed reliable but not guaranteed. Independently verify all details, including price, square footage, and property condition, before making decisions. Equal Housing Opportunity.
+    </p>
+    <p class="footer__disclaimer">
+      {loanOfficer.company} (NMLS #{loanOfficer.companyNmls}) &middot; {loanOfficer.name} (NMLS #{loanOfficer.nmls}), Licensed Mortgage Loan Originator. Equal Housing Lender. This is not a commitment to lend or an offer to extend credit. Rates, terms, and loan programs are subject to change without notice and are not guaranteed until locked. Pre-approval is based on preliminary information only and is subject to full underwriting review, credit approval, income and asset verification, and property appraisal. Actual terms depend on individual qualifications. For licensing information, visit <a href="https://www.nmlsconsumeraccess.org" class="footer__link">nmlsconsumeraccess.org</a>.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--ink);
+    padding: 2.5rem clamp(1.25rem, 4vw, 3rem) 3rem;
+  }
+
+  .footer__inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    color: rgba(247, 244, 238, 0.7);
+  }
+
+  .footer__address {
+    color: var(--ivory);
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin: 0 0 0.75rem;
+  }
+
+  .footer__meta {
+    font-size: 0.85rem;
+    margin: 0 0 0.4rem;
+    color: rgba(247, 244, 238, 0.7);
+  }
+
+  .footer__disclaimer {
+    font-size: 0.85rem;
+    margin-top: 1.25rem;
+    color: rgba(247, 244, 238, 0.65);
+    max-width: 680px;
+    line-height: 1.6;
+  }
+
+  .footer__disclaimer + .footer__disclaimer {
+    margin-top: 0.85rem;
+  }
+
+  .footer__link {
+    color: var(--bronze-light);
+    text-decoration: underline;
+  }
+</style>
