@@ -1,0 +1,144 @@
+---
+function yAt(x) {
+  const t = x / 1200;
+  return 42 + Math.sin(t * Math.PI * 4) * 14;
+}
+
+const vine = Array.from({ length: 61 }, (_, i) => {
+  const x = i * 20;
+  return `${i === 0 ? "M" : "L"}${x} ${yAt(x).toFixed(1)}`;
+}).join(" ");
+
+const sprigs = Array.from({ length: 28 }, (_, i) => {
+  const x = 18 + i * 42;
+  const y = yAt(x);
+  const ang = Math.atan2(yAt(x + 12) - y, 12) * (180 / Math.PI);
+  return { x: x.toFixed(1), y: y.toFixed(1), ang: ang.toFixed(1), light: i % 2 === 0 };
+});
+
+const ornaments = [250, 600, 930].map((x, i) => ({
+  x,
+  y: yAt(x),
+  kind: i === 1 ? "cranberry" : "gold",
+}));
+
+const lights = [70, 160, 340, 470, 730, 860, 1040, 1130].map((x) => ({
+  x,
+  y: yAt(x),
+}));
+---
+
+<svg class="garland" viewBox="0 0 1200 110" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+  <path class="vine vine--deep" d={vine} />
+  <path class="vine vine--mid" d={vine} />
+  {sprigs.map((sprig) => (
+    <g class="sprig" transform={`translate(${sprig.x} ${sprig.y}) rotate(${sprig.ang})`}>
+      <path d="M0 0 16-9M0 0 18 1M0 0 16 10" />
+    </g>
+  ))}
+  {lights.map((light) => (
+    <g class="bulb">
+      <circle cx={light.x} cy={light.y} r="7" class="bulb__glow" />
+      <circle cx={light.x} cy={light.y} r="3.1" class="bulb__core" />
+    </g>
+  ))}
+  {ornaments.map((ornament) => (
+    <g class="ornament">
+      <path d={`M${ornament.x} ${ornament.y + 4} v14`} />
+      <circle class={ornament.kind} cx={ornament.x} cy={ornament.y + 26} r="8" />
+      <circle class="cap" cx={ornament.x} cy={ornament.y + 18} r="2.2" />
+    </g>
+  ))}
+</svg>
+
+<style>
+  .garland {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 92px;
+    pointer-events: none;
+  }
+
+  .vine {
+    fill: none;
+    stroke-linecap: round;
+  }
+
+  .vine--deep {
+    stroke: #143526;
+    stroke-width: 7;
+  }
+
+  .vine--mid {
+    stroke: #2f6b48;
+    stroke-width: 2.5;
+  }
+
+  .sprig path {
+    fill: none;
+    stroke: #1d5336;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+  }
+
+  .sprig:nth-child(odd) path {
+    stroke: #3e8a5c;
+  }
+
+  .bulb__glow {
+    fill: rgba(255, 236, 196, 0.45);
+  }
+
+  .bulb__core {
+    fill: #fff8ea;
+  }
+
+  .ornament path {
+    fill: none;
+    stroke: #d4b483;
+    stroke-width: 1;
+  }
+
+  .ornament .gold {
+    fill: #d4b483;
+  }
+
+  .ornament .cranberry {
+    fill: #9a3f48;
+  }
+
+  .ornament .cap {
+    fill: #f3e2c0;
+  }
+
+  .bulb__core {
+    animation: twinkle 4.8s ease-in-out infinite;
+  }
+
+  .bulb:nth-child(odd) .bulb__core {
+    animation-delay: -2.2s;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+  }
+
+  @media (max-width: 700px) {
+    .garland {
+      height: 42px;
+    }
+    .ornament {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bulb__core {
+      animation: none;
+      opacity: 0.9;
+    }
+  }
+</style>

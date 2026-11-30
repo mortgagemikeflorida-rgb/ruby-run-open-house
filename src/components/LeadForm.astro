@@ -3,7 +3,7 @@ import { site } from "../config/site";
 const { formspree, property, host, loanOfficer } = site;
 ---
 
-<section class="section section--stone" id="lead-form">
+<section class="section" id="lead-form">
   <div class="section-inner form-wrap reveal">
     <div class="section-rule"></div>
     <p class="eyebrow">RSVP</p>
@@ -63,6 +63,28 @@ const { formspree, property, host, loanOfficer } = site;
 </section>
 
 <style>
+  #lead-form {
+    background:
+      radial-gradient(circle at 8% 0%, rgba(212, 180, 131, 0.14), transparent 32%),
+      radial-gradient(circle at 100% 100%, rgba(154, 63, 72, 0.2), transparent 36%),
+      repeating-linear-gradient(125deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 12px),
+      #143026;
+  }
+
+  #lead-form .eyebrow,
+  #lead-form h2,
+  #lead-form .form-sub {
+    color: var(--ivory);
+  }
+
+  #lead-form .form-sub {
+    color: rgba(247, 244, 238, 0.78);
+  }
+
+  #lead-form .section-rule {
+    background: var(--bronze-light);
+  }
+
   .form-wrap {
     max-width: 640px;
   }
