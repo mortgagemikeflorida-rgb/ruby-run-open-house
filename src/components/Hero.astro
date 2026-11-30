@@ -16,6 +16,7 @@ const { property, openHouse, photos, host } = site;
       <p class="hero-location">{property.neighborhood} &middot; {property.cityStateZip}</p>
       <h1 class="hero-address">{property.address}</h1>
       <p class="hero-price">{property.price}</p>
+      <p class="hero-invite">You're invited. Eat, tour, repeat.</p>
 
       <div class="hero-stats">
         <span>{property.beds} beds</span>
@@ -121,7 +122,16 @@ const { property, openHouse, photos, host } = site;
     font-size: clamp(1.8rem, 4vw, 2.5rem);
     font-weight: 700;
     color: var(--bronze-light);
-    margin: 0.25rem 0 0.75rem;
+    margin: 0.25rem 0 0.35rem;
+  }
+
+  .hero-invite {
+    margin: 0 0 0.85rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ivory);
   }
 
   .hero-stats {
