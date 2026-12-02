@@ -29,7 +29,6 @@ const { openHouse } = site;
       <p class="oh-card__time"><SeasonIcon name="cup" /> {openHouse.startTime} &ndash; {openHouse.endTime}</p>
     </div>
 
-    <a href="#lead-form" class="btn btn--bronze oh-card__cta">Reserve your spot</a>
   </div>
 </section>
 
@@ -41,7 +40,8 @@ const { openHouse } = site;
 
   .oh-card {
     position: relative;
-    max-width: 1000px;
+    width: fit-content;
+    max-width: 100%;
     margin: 0 auto;
     background: var(--ink);
     border: 1px solid rgba(212, 180, 131, 0.45);
@@ -111,7 +111,6 @@ const { openHouse } = site;
   }
 
   .oh-card__details {
-    flex: 1;
     min-width: 0;
   }
 
@@ -145,6 +144,7 @@ const { openHouse } = site;
 
   @media (max-width: 640px) {
     .oh-card {
+      width: 100%;
       flex-wrap: wrap;
       padding: 1.35rem 1.5rem;
       gap: 1.25rem;

@@ -6,9 +6,9 @@ const { formspree, property, host, loanOfficer } = site;
 <section class="section" id="lead-form">
   <div class="section-inner form-wrap reveal">
     <div class="section-rule"></div>
-    <p class="eyebrow">RSVP</p>
-    <h2>Register for the open house</h2>
-    <p class="form-sub">Saturday, December 5 &middot; 11:00 AM&ndash;1:00 PM. Eat, tour, repeat. Tell us a bit about you and {host.name.split(" ")[0]} will reach out personally.</p>
+    <p class="eyebrow">More details</p>
+    <h2>Leave your info</h2>
+    <p class="form-sub">Want more details before Saturday? Add the best way to reach you and {host.name.split(" ")[0]} will follow up. You're welcome to stop by either way.</p>
 
     <form id="oh-lead-form" class="form-card">
       <input type="hidden" name="_subject" value={`New open house lead — ${property.address}`} />
@@ -56,7 +56,7 @@ const { formspree, property, host, loanOfficer } = site;
         </label>
       </div>
 
-      <button type="submit" class="btn btn--bronze form-submit">Save my spot</button>
+      <button type="submit" class="btn btn--bronze form-submit">Send my info</button>
       <p id="form-status" class="form-status"></p>
     </form>
   </div>
@@ -184,7 +184,7 @@ const { formspree, property, host, loanOfficer } = site;
       });
 
       if (res.ok) {
-        status.textContent = `Thanks — ${hostFirstName} will be in touch shortly.`;
+        status.textContent = `Thanks — ${hostFirstName} will follow up with you.`;
         status.className = "form-status success";
         form.reset();
       } else {
