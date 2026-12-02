@@ -31,7 +31,7 @@ export const site = {
     "Primary suite with a walk-in closet and private bath",
     "Covered lanai and a fenced backyard",
     "Elevated homesite with no immediate rear neighbors",
-    "Community pool and playground, no CDD fee",
+    "Community pool and playground",
   ],
 
   openHouse: {
