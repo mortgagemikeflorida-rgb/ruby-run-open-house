@@ -6,9 +6,9 @@ const { formspree, property, host, loanOfficer } = site;
 <section class="section" id="lead-form">
   <div class="section-inner form-wrap reveal">
     <div class="section-rule"></div>
-    <p class="eyebrow">More details</p>
-    <h2>Leave your info</h2>
-    <p class="form-sub">Want more details before Saturday? Add the best way to reach you and {host.name.split(" ")[0]} will follow up. You're welcome to stop by either way.</p>
+    <p class="eyebrow">Welcome</p>
+    <h2>Thanks for stopping by</h2>
+    <p class="form-sub">Here for the tour, or looking ahead to Saturday? Leave the best way to reach you and {host.name.split(" ")[0]} will follow up.</p>
 
     <form id="oh-lead-form" class="form-card">
       <input type="hidden" name="_subject" value={`New open house lead — ${property.address}`} />
@@ -56,7 +56,7 @@ const { formspree, property, host, loanOfficer } = site;
         </label>
       </div>
 
-      <button type="submit" class="btn btn--bronze form-submit">Send my info</button>
+      <button type="submit" class="btn btn--bronze form-submit">Keep in touch</button>
       <p id="form-status" class="form-status"></p>
     </form>
   </div>
