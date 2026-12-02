@@ -7,7 +7,7 @@ const { loanOfficer } = site;
   <div class="financing__inner">
     <img src={loanOfficer.headshot} alt={loanOfficer.name} class="financing__photo" />
     <div class="financing__copy">
-      <h2>Questions about financing? Let’s run the numbers.</h2>
+      <h2>Questions about financing?<br />Let’s run the numbers.</h2>
       <p class="financing__body">
         Mortgage Mike will be available during the open house to provide personalized payment estimates, review potential cash-to-close requirements, and explain the financing options available for this home.
       </p>
@@ -56,7 +56,9 @@ const { loanOfficer } = site;
   }
 
   .financing h2 {
-    max-width: 15em;
+    max-width: 14em;
+    font-size: clamp(1.5rem, 2.6vw, 2.45rem);
+    text-wrap: balance;
     color: var(--ivory);
     margin-bottom: 0.85rem;
   }

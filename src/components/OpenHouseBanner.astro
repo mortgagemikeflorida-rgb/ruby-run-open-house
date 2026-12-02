@@ -25,7 +25,7 @@ const { openHouse } = site;
     <div class="oh-card__divider"></div>
 
     <div class="oh-card__details">
-      <p class="oh-card__eyebrow"><SeasonIcon name="home" /> Holiday open house &middot; {openHouse.shortLabel}</p>
+      <p class="oh-card__eyebrow"><SeasonIcon name="home" /> <span>Holiday open house<br />{openHouse.shortLabel}</span></p>
       <p class="oh-card__time"><SeasonIcon name="cup" /> {openHouse.startTime} &ndash; {openHouse.endTime}</p>
     </div>
 
@@ -126,6 +126,8 @@ const { openHouse } = site;
   }
 
   .oh-card__eyebrow {
+    align-items: flex-start;
+    flex-wrap: wrap;
     font-size: clamp(1.05rem, 2vw, 1.3rem);
     font-weight: 600;
     color: var(--bronze-light);

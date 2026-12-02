@@ -7,7 +7,7 @@ const { formspree, property, host, loanOfficer } = site;
   <div class="section-inner form-wrap reveal">
     <div class="section-rule"></div>
     <p class="eyebrow">Welcome</p>
-    <h2>Thanks for stopping by</h2>
+    <h2>Thanks for stopping by!</h2>
     <p class="form-sub">Here for the tour, or looking ahead to Saturday? Leave the best way to reach you and {host.name.split(" ")[0]} will follow up.</p>
 
     <form id="oh-lead-form" class="form-card">
@@ -90,7 +90,9 @@ const { formspree, property, host, loanOfficer } = site;
   }
 
   h2 {
+    max-width: 12em;
     margin: 0.4rem 0 0.5rem;
+    text-wrap: balance;
   }
 
   .form-sub {

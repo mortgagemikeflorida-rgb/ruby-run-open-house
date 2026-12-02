@@ -14,7 +14,7 @@ const { property, openHouse } = site;
     <main class="sign">
       <div class="sign__copy">
         <p class="sign__kicker">Holiday open house</p>
-        <h1>{property.address}</h1>
+        <h1 set:html={property.address.replace(" ", "<br />")} />
         <p class="sign__place">{property.cityStateZip}</p>
         <p class="sign__when">{openHouse.date}<br />{openHouse.startTime} – {openHouse.endTime}</p>
         <p class="sign__note">Scan with your phone to save this page or leave your info.</p>
@@ -53,8 +53,8 @@ const { property, openHouse } = site;
     margin: 0;
     color: #b5525c;
     font-size: clamp(2.4rem, 5vw, 4.2rem);
-    line-height: 1.02;
-    max-width: 10ch;
+    line-height: 1.05;
+    max-width: none;
   }
 
   .sign__place {
