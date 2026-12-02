@@ -104,31 +104,33 @@ const { property, openHouse, photos, host } = site;
     background: rgba(12, 28, 21, 0.55);
     border: 1px solid var(--bronze-light);
     backdrop-filter: blur(6px);
-    padding: 0.5rem 1rem;
+    padding: 0.7rem 1.2rem;
     border-radius: 999px;
     margin-bottom: 1.25rem;
     max-width: 100%;
   }
 
   .oh-badge :global(.season-icon) {
+    width: 1.45rem;
+    height: 1.45rem;
     color: var(--bronze-light);
   }
 
   .oh-badge__text {
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
+    font-size: clamp(1.2rem, 2.6vw, 1.65rem);
+    font-weight: 800;
+    letter-spacing: 0.03em;
     color: var(--bronze-light);
   }
 
   .oh-badge__divider {
     width: 1px;
-    height: 12px;
+    height: 1.15rem;
     background: rgba(201, 168, 120, 0.4);
   }
 
   .oh-badge__host {
-    font-size: 0.78rem;
+    font-size: 1rem;
     font-weight: 500;
     color: var(--ivory);
     opacity: 0.9;
