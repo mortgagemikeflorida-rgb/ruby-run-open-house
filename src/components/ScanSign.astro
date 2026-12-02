@@ -1,0 +1,79 @@
+---
+import { site } from "../config/site";
+const { siteUrl } = site;
+---
+
+<section class="scan">
+  <div class="scan__inner">
+    <img class="scan__qr" src="/images/ruby-run-qr.png" width="220" height="220" alt="QR code that opens this page" />
+    <div>
+      <p class="eyebrow">On your phone</p>
+      <h2>Scan to keep this page</h2>
+      <p class="scan__copy">Open it on your phone, save it, and leave your info whenever you want more details.</p>
+      <p class="scan__url">{siteUrl.replace("https://", "")}</p>
+      <p class="scan__ipad"><a href="/sign">Full-screen sign for an iPad</a></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .scan {
+    background: var(--stone);
+    padding: clamp(2.5rem, 6vw, 4rem) clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .scan__inner {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+  }
+
+  .scan__qr {
+    width: 168px;
+    height: 168px;
+    flex-shrink: 0;
+    background: #fff;
+    padding: 0.55rem;
+    border-radius: 12px;
+  }
+
+  .scan h2 {
+    margin: 0.35rem 0 0.5rem;
+  }
+
+  .scan__copy {
+    margin: 0;
+    color: var(--text-muted);
+    max-width: 38ch;
+  }
+
+  .scan__url {
+    margin: 0.85rem 0 0;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .scan__ipad {
+    margin: 0.45rem 0 0;
+    font-size: 0.88rem;
+  }
+
+  .scan__ipad a {
+    color: var(--bronze-dim);
+    font-weight: 600;
+  }
+
+  @media (max-width: 640px) {
+    .scan__inner {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .scan__copy {
+      margin-inline: auto;
+    }
+  }
+</style>
