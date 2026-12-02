@@ -12,7 +12,7 @@ const { formspree, property, host, loanOfficer } = site;
 
     <form id="oh-lead-form" class="form-card">
       <input type="hidden" name="_subject" value={`New open house lead — ${property.address}`} />
-      <input type="hidden" name="_cc" value={loanOfficer.email} />
+      <input type="hidden" name="_cc" value={`${host.email}, ${loanOfficer.email}`} />
 
       <div class="form-row">
         <label>
