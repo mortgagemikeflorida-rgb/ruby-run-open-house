@@ -53,25 +53,22 @@ def main() -> None:
     address = font("georgiab.ttf", 54)
     town = font("segoeuib.ttf", 28)
     when = font("segoeui.ttf", 26)
-    price = font("segoeuib.ttf", 32)
     specs = font("segoeui.ttf", 22)
 
     x = ACCENT + 40
-    y = 118
+    y = 150
     tracked(draw, "HOLIDAY OPEN HOUSE", (x, y), kicker, GOLD, 3)
-    y += 52
+    y += 56
     draw.text((x, y), "4031 Ruby Run", font=address, fill=RUBY)
-    y += 72
+    y += 76
     draw.text((x, y), "Haines City, Florida", font=town, fill=IVORY)
-    y += 52
+    y += 56
     draw.rectangle((x, y, x + 72, y + 2), fill=GOLD)
-    y += 28
+    y += 32
     draw.text((x, y), "Saturday, December 5", font=when, fill=IVORY)
-    y += 38
+    y += 40
     draw.text((x, y), "11:00 AM – 1:00 PM", font=when, fill=IVORY)
-    y += 52
-    draw.text((x, y), "$299,999", font=price, fill=GOLD)
-    y += 44
+    y += 48
     draw.text((x, y), "3 bed  ·  2 bath  ·  1,509 sq ft", font=specs, fill=MUTED)
 
     card.save(OUT, "JPEG", quality=90, optimize=True, progressive=True)
