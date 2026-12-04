@@ -1,9 +1,9 @@
 ---
 import { site } from "../config/site";
 const { property, siteUrl, siteName } = site;
-const title = `${property.address} — Open House ${site.openHouse.date}`;
-const description = `${property.beds} bed, ${property.baths} bath, ${property.sqft} sq ft home in ${property.neighborhood}, ${property.cityStateZip}. Priced at ${property.price}. Open house ${site.openHouse.date}, ${site.openHouse.startTime}-${site.openHouse.endTime}.`;
-const ogImage = `${siteUrl}${site.photos.hero}`;
+const title = `${property.address} — Holiday Open House, ${site.openHouse.date}`;
+const description = `Haines City, Florida. ${site.openHouse.date}, ${site.openHouse.startTime}–${site.openHouse.endTime}. ${property.price} · ${property.beds} bed, ${property.baths} bath, ${property.sqft} sq ft in ${property.neighborhood}.`;
+const ogImage = `${siteUrl}/images/og-share.jpg`;
 ---
 
 <meta charset="UTF-8" />
@@ -15,6 +15,9 @@ const ogImage = `${siteUrl}${site.photos.hero}`;
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="4031 Ruby Run in Haines City, Florida. Holiday open house Saturday, December 5, 11:00 AM to 1:00 PM." />
 <meta property="og:url" content={siteUrl} />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={siteName} />

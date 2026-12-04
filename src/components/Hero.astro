@@ -19,10 +19,11 @@ const { property, openHouse, photos, host } = site;
         <span class="oh-badge__host">Hosted by {host.name}</span>
       </div>
 
-      <p class="hero-location">{property.neighborhood} &middot; {property.cityStateZip}</p>
       <h1 class="hero-headline">Home for the holidays<br />starts here!</h1>
-      <p class="hero-support">Tour the home, enjoy a festive open house, and get your homebuying questions answered while you're here.</p>
       <p class="hero-address">{property.address}</p>
+      <p class="hero-town">Haines City, Florida</p>
+      <p class="hero-neighborhood">{property.neighborhood} neighborhood</p>
+      <p class="hero-support">Tour the home, enjoy a festive open house, and get your homebuying questions answered while you're here.</p>
       <p class="hero-price">{property.price}</p>
 
       <div class="hero-stats">
@@ -136,34 +137,43 @@ const { property, openHouse, photos, host } = site;
     opacity: 0.9;
   }
 
-  .hero-location {
-    font-size: 0.95rem;
-    color: var(--bronze-light);
-    margin: 0 0 0.35rem;
-    font-weight: 500;
-  }
-
   .hero-headline {
     max-width: 11em;
     font-size: clamp(1.85rem, 6.6vw, 4.15rem);
     color: var(--ivory);
-    margin: 0 0 0.85rem;
+    margin: 0 0 1rem;
     text-wrap: balance;
+  }
+
+  .hero-address {
+    font-size: clamp(1.85rem, 3.6vw, 2.6rem);
+    font-weight: 800;
+    color: #e23b4e;
+    margin: 0;
+    line-height: 1.05;
+  }
+
+  .hero-town {
+    margin: 0.2rem 0 0;
+    color: var(--ivory);
+    font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+    font-weight: 800;
+    line-height: 1.15;
+  }
+
+  .hero-neighborhood {
+    margin: 0.3rem 0 0;
+    color: var(--bronze-light);
+    font-size: 1.05rem;
+    font-weight: 600;
   }
 
   .hero-support {
     max-width: 36ch;
     text-wrap: pretty;
-    margin: 0 0 1.35rem;
+    margin: 1.15rem 0 1.15rem;
     color: rgba(247, 244, 238, 0.88);
     font-size: 1.05rem;
-  }
-
-  .hero-address {
-    font-size: clamp(1.25rem, 2.4vw, 1.7rem);
-    font-weight: 700;
-    color: #b5525c;
-    margin: 0 0 0.2rem;
   }
 
   .hero-price {
@@ -215,9 +225,6 @@ const { property, openHouse, photos, host } = site;
   }
 
   @media (max-width: 480px) {
-    .hero-address {
-      font-size: 1.2rem;
-    }
     .hero-ctas .btn {
       width: 100%;
     }
